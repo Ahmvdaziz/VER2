@@ -262,7 +262,7 @@ body {
 .slide-caption p { color: rgba(255,255,255,0.94); font-size: 16px; line-height: 1.9; margin-bottom: 28px; font-weight: 400; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 
 /* Slide bg — real images */
-.slide-1 { background: url('Image/clothes/img1.png') center/cover no-repeat; }
+.slide-1 { background: url('Image/clothes/img3.png') center/cover no-repeat; }
 .slide-2 { background: url('Image/perfum/img1.png') center/cover no-repeat; }
 .slide-3 { background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80') center/cover no-repeat; }
 
@@ -416,7 +416,7 @@ body {
   transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
 }
 .col-card:hover .col-card-bg { transform: scale(1.06); }
-.col-abaya .col-card-bg { background: url('Image/clothes/img1.png') center/cover no-repeat; }
+.col-abaya .col-card-bg { background: url('Image/clothes/img3.png') center/cover no-repeat; }
 .col-perfume .col-card-bg { background: url('Image/perfum/img1.png') center/cover no-repeat; }
 
 /* Decorative SVG illustration inside cards */
@@ -618,10 +618,8 @@ body {
 .gallery-track-wrap { display: flex; overflow: hidden; }
 .gallery-track {
   display: flex; gap: 4px; flex-shrink: 0;
-  animation: gScroll 32s linear infinite;
+  will-change: transform;
 }
-.gallery-track-2 { animation: gScroll 32s linear 0s infinite; }
-@keyframes gScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .g-item {
   width: 360px; height: 270px; flex-shrink: 0;
   position: relative; overflow: hidden; cursor: pointer;
@@ -756,22 +754,135 @@ body {
 .stagger.revealed > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.35s; }
 
 /* ── RESPONSIVE ── */
+/* ── HAMBURGER ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center;
+  gap: 5px; width: 38px; height: 38px;
+  background: transparent; border: none; cursor: pointer;
+  padding: 4px; border-radius: 6px;
+  transition: background 0.2s;
+}
+.nav-hamburger:hover { background: var(--champagne); }
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--olive-deep); border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── MOBILE NAV DRAWER ── */
+.mobile-nav {
+  position: fixed; top: 80px; right: 0; left: 0;
+  background: rgba(248,244,238,0.98);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  z-index: 850;
+  border-bottom: 2px solid var(--line);
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.mobile-nav.open { max-height: 400px; }
+.mobile-nav ul { list-style: none; padding: 12px 0 20px; }
+.mobile-nav ul li a {
+  display: block; padding: 14px 28px;
+  font-size: 16px; font-weight: 700;
+  color: var(--olive-deep); text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s, background 0.2s;
+}
+.mobile-nav ul li:last-child a { border-bottom: none; }
+.mobile-nav ul li a:hover { color: var(--copper); background: var(--ivory); }
+.mobile-nav-overlay {
+  position: fixed; inset: 0; z-index: 840;
+  background: rgba(15,42,38,0.35);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.mobile-nav-overlay.open { opacity: 1; visibility: visible; }
+
+/* ── RESPONSIVE: TABLET 1024px ── */
 @media (max-width: 1024px) {
   .topbar, .navbar { padding-right: 30px; padding-left: 30px; }
   .section { padding: 80px 30px; }
   .features-grid { grid-template-columns: 1fr 1fr; }
   .collections-grid { grid-template-columns: 1fr; }
   .col-card { height: 420px; }
-  .about-grid { grid-template-columns: 1fr; gap:50px; }
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
   .testi-grid { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .prod-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .prod-img { height: 260px; }
+  .testi-imgs { height: 360px; }
 }
-@media (max-width: 640px) {
+
+/* ── RESPONSIVE: MOBILE 768px ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .navbar { padding: 0 20px; height: 68px; }
+  .nav-logo-text { font-size: 22px; }
+  .nav-logo-svg { width: 38px; height: 38px; }
+  /* topbar: icons-only compact row */
+  .topbar {
+    padding: 8px 16px;
+    flex-wrap: wrap; gap: 10px;
+    font-size: 11.5px;
+  }
+  .topbar-left, .topbar-right { gap: 14px; }
+  .tb-label { display: none; }
+  /* hero */
+  .hero { height: 85vh; min-height: 520px; }
+  .hero-title { font-size: clamp(32px, 8vw, 52px); }
+  .hero-ctas { flex-direction: column; align-items: center; gap: 12px; }
+  .hero-ctas .btn { width: 220px; justify-content: center; }
+  .hero-brand-logo { width: 110px; height: 110px; }
+  /* general sections */
+  .section { padding: 70px 20px; }
+  .section-sm { padding: 50px 20px; }
+  .sec-header { margin-bottom: 50px; }
+  .sec-header h2 { font-size: clamp(28px, 6vw, 40px); }
+  /* features */
+  .features-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+  .feat-card { padding: 36px 20px; }
+  /* collections */
+  .col-card { height: 360px; }
+  .col-content { padding: 28px 28px; }
+  /* about */
+  .about-img-main { height: 380px; }
+  .about-stats { padding: 18px 22px; gap: 20px; bottom: -16px; left: -14px; }
+  .stat-n { font-size: 30px; }
+  /* testi */
+  .testi-imgs { display: none; }
+  .testi-content { width: 100%; }
+  /* footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  /* products */
+  .prod-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .prod-img { height: 220px; }
+}
+
+/* ── RESPONSIVE: SMALL MOBILE 480px ── */
+@media (max-width: 480px) {
   .features-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .topbar { flex-direction: column; gap: 6px; padding: 10px 16px; }
+  .prod-grid { grid-template-columns: 1fr; gap: 16px; }
+  .prod-img { height: 280px; }
+  .prod-body { padding: 18px; }
+  .prod-body h4 { font-size: 18px; }
+  .products-tabs { justify-content: center; }
+  .prod-tab { padding: 12px 24px; font-size: 15px; }
+  .tcard { padding: 24px 20px; }
+  .about-stats { flex-direction: column; gap: 12px; padding: 16px 20px; left: 0; bottom: -10px; }
+  .about-img-main { height: 300px; }
+  .col-card { height: 300px; }
+  .topbar-right { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .navbar { height: 62px; }
+  .mobile-nav { top: 62px; }
 }
 </style>
 </head>
@@ -789,29 +900,27 @@ body {
 <!-- ═══════════════════ TOP BAR ═══════════════════ -->
 <div class="topbar">
   <div class="topbar-left">
-    <!-- Instagram icon -->
-    <a href="#" title="@ver.couture">
+    <a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank" title="@ver.couture">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-      @ver.couture
+      <span class="tb-label">@ver.couture</span>
     </a>
-    <a href="#" title="@ver.perf">
+    <a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank" title="@ver.perf">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-      @ver.perf
+      <span class="tb-label">@ver.perf</span>
     </a>
-    <!-- TikTok icon -->
     <a href="https://www.tiktok.com/@ver.couture" target="_blank" title="@ver.couture TikTok">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.43a8.16 8.16 0 0 0 4.77 1.52V7.5a4.85 4.85 0 0 1-1-.81z"/></svg>
-      @ver.couture
+      <span class="tb-label">@ver.couture</span>
     </a>
   </div>
   <div class="topbar-right">
     <a href="mailto:info@ver.com">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
-      info@ver.com
+      <span class="tb-label">info@ver.com</span>
     </a>
     <a href="https://wa.me/97339005424">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
-      +973 39005424
+      <span class="tb-label">+973 39005424</span>
     </a>
   </div>
 </div>
@@ -827,8 +936,8 @@ body {
     <li><a href="#home">الرئيسية</a></li>
     <li><a href="#about">من نحن</a></li>
     <li><a href="#products">منتجاتنا</a></li>
-    <li><a href="#perfumes">العطور</a></li>
-    <li><a href="#abayas">العبايات</a></li>
+    <li><a href="#products" data-activate-tab="perfum">العطور</a></li>
+    <li><a href="#products" data-activate-tab="clothes">العبايات</a></li>
     <li><a href="#contact">تواصل معنا</a></li>
   </ul>
 
@@ -838,15 +947,32 @@ body {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="17" y1="17" x2="22" y2="22"/></svg>
     </button>
     <!-- Instagram -->
-    <a href="#" class="nav-icon-btn" title="Instagram">
+    <a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank" class="nav-icon-btn" title="Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
     </a>
     <!-- TikTok -->
     <a href="https://www.tiktok.com/@ver.couture" target="_blank" class="nav-icon-btn" title="TikTok">
       <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V9.43a8.16 8.16 0 0 0 4.77 1.52V7.5a4.85 4.85 0 0 1-1-.81z"/></svg>
     </a>
+    <!-- Hamburger (mobile only) -->
+    <button class="nav-hamburger" id="navHamburger" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile Nav Drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#products">منتجاتنا</a></li>
+    <li><a href="#products" data-activate-tab="perfum">العطور</a></li>
+    <li><a href="#products" data-activate-tab="clothes">العبايات</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+</div>
+<div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
 
 <!-- ═══════════════════ HERO SLIDER ═══════════════════ -->
 <section class="hero" id="home">
@@ -1178,7 +1304,7 @@ body {
       <div class="prod-grid">
         <div class="prod-card reveal">
           <div class="prod-img-wrap">
-            <img class="prod-img" src="Image/clothes/img1.png" alt="عباية VER الكلاسيكية">
+            <img class="prod-img" src="Image/clothes/img3.png" alt="عباية VER الكلاسيكية">
             <span class="prod-badge">جديد</span>
           </div>
           <div class="prod-body">
@@ -1192,7 +1318,7 @@ body {
         </div>
         <div class="prod-card reveal" style="transition-delay:0.1s">
           <div class="prod-img-wrap">
-            <img class="prod-img" src="Image/clothes/img2.png" alt="عباية VER العصرية">
+            <img class="prod-img" src="Image/clothes/img4.png" alt="عباية VER العصرية">
             <span class="prod-badge">الأكثر طلباً</span>
           </div>
           <div class="prod-body">
@@ -1206,7 +1332,7 @@ body {
         </div>
         <div class="prod-card reveal" style="transition-delay:0.2s">
           <div class="prod-img-wrap">
-            <img class="prod-img" src="https://images.unsplash.com/photo-1536932168598-1bd9fd16e5cf?w=600&q=80" alt="عباية VER المميزة">
+            <img class="prod-img" src="Image/clothes/img3.png" alt="عباية VER المميزة">
           </div>
           <div class="prod-body">
             <h4>العباية المفتوحة الأنيقة</h4>
@@ -1239,7 +1365,7 @@ body {
         </div>
         <div class="prod-card reveal" style="transition-delay:0.1s">
           <div class="prod-img-wrap">
-            <img class="prod-img" src="Image/perfum/imgr2.png" alt="عطر VER الليلي">
+            <img class="prod-img" src="Image/perfum/img3.png" alt="عطر VER الليلي">
             <span class="prod-badge">الأكثر مبيعاً</span>
           </div>
           <div class="prod-body">
@@ -1253,7 +1379,7 @@ body {
         </div>
         <div class="prod-card reveal" style="transition-delay:0.2s">
           <div class="prod-img-wrap">
-            <img class="prod-img" src="https://images.unsplash.com/photo-1592945403407-9caf930b4367?w=600&q=80" alt="عطر VER النهاري">
+            <img class="prod-img" src="Image/perfum/img3.png" alt="عطر VER النهاري">
           </div>
           <div class="prod-body">
             <h4>عطر VER النهاري</h4>
@@ -1285,7 +1411,7 @@ body {
     <div class="testi-grid">
       <div class="testi-imgs reveal-r">
         <div class="timg timg-1" style="background:none;overflow:hidden;">
-          <img src="Image/clothes/img2.png" alt="عباية" style="width:100%;height:100%;object-fit:cover;">
+          <img src="Image/clothes/img4.png" alt="عباية" style="width:100%;height:100%;object-fit:cover;">
         </div>
         <div class="timg timg-2" style="background:none;overflow:hidden;">
           <img src="Image/perfum/imgr2.png" alt="عطر" style="width:100%;height:100%;object-fit:cover;">
@@ -1353,19 +1479,10 @@ body {
 <section class="gallery-strip">
     <div class="gallery-track-wrap" style="height:270px;">
     <div class="gallery-track">
-      <!-- set 1 -->
-      <div class="g-item"><img src="Image/clothes/img1.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
+      <!-- JS will clone these for seamless infinite loop -->
+      <div class="g-item"><img src="Image/clothes/img3.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
       <div class="g-item"><img src="Image/perfum/img1.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="Image/clothes/img2.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="Image/perfum/imgr2.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="https://images.unsplash.com/photo-1592945403407-9caf930b4367?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="https://images.unsplash.com/photo-1536932168598-1bd9fd16e5cf?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <!-- duplicate set 2 - exact copy for seamless loop -->
-      <div class="g-item"><img src="Image/clothes/img1.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="Image/perfum/img1.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
-      <div class="g-item"><img src="Image/clothes/img2.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
+      <div class="g-item"><img src="Image/clothes/img4.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
       <div class="g-item"><img src="Image/perfum/imgr2.png" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
       <div class="g-item"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
       <div class="g-item"><img src="https://images.unsplash.com/photo-1592945403407-9caf930b4367?w=400&q=80" alt=""><div class="g-item-ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div></div>
@@ -1444,8 +1561,8 @@ body {
           </div>
           <div class="ci-body">
             <h4>إنستغرام</h4>
-            <a href="#">@ver.couture</a>
-            <a href="#">@ver.perf</a>
+            <a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank">@ver.couture</a>
+            <a href="https://www.instagram.com/ver.perf" target="_blank">@ver.perf</a>
           </div>
         </div>
         <div class="ci-row">
@@ -1470,10 +1587,10 @@ body {
         <img class="footer-brand-logo" src="Image/Logoremov.png" alt="VER">
       <p>علامة تجارية فاخرة متخصصة في العطور والعبايات، نعمل على تقديم منتجات عالية الجودة تعكس الأناقة والرقي.</p>
       <div class="footer-social">
-        <a href="#" title="Instagram ver.couture">
+        <a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank" title="Instagram ver.couture">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="#" title="Instagram ver.perf">
+        <a href="https://www.instagram.com/ver.perf" target="_blank" title="Instagram ver.perf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
         </a>
         <a href="https://www.tiktok.com/@ver.couture" target="_blank" title="TikTok">
@@ -1517,7 +1634,7 @@ body {
           <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
           +973 39005424
         </a></li>
-        <li><a href="#">
+        <li><a href="https://www.instagram.com/ver.couture?igsh=MTZkbWFycGp2czNsMw==" target="_blank">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
           @ver.couture
         </a></li>
@@ -1537,6 +1654,33 @@ body {
 /* ══════════════════════════════════════════
    VER Website JS — Clean & Minimal
 ═══════════════════════════════════════════ */
+
+// ── Hamburger Menu ──
+const hamburger   = document.getElementById('navHamburger');
+const mobileNav   = document.getElementById('mobileNav');
+const mobileOverlay = document.getElementById('mobileNavOverlay');
+
+function closeMobileNav() {
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobileNav.classList.remove('open');
+  mobileOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileNav.classList.contains('open');
+  if (isOpen) { closeMobileNav(); }
+  else {
+    hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    mobileNav.classList.add('open');
+    mobileOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+});
+mobileOverlay.addEventListener('click', closeMobileNav);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
 
 // ── Product Tabs ──
 document.querySelectorAll('.prod-tab').forEach(tab => {
@@ -1621,13 +1765,67 @@ const cntObs = new IntersectionObserver((entries) => {
 const statsEl = document.querySelector('.about-stats');
 if (statsEl) cntObs.observe(statsEl);
 
-// ── Smooth nav ──
+// ── Smooth nav + Tab activation ──
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    const href = a.getAttribute('href');
+    // Skip external or empty
+    if (!href || href === '#') return;
+    const t = document.querySelector(href);
+    if (t) {
+      e.preventDefault();
+      t.scrollIntoView({ behavior: 'smooth' });
+    }
+    // Activate product tab if requested
+    const tab = a.dataset.activateTab;
+    if (tab) {
+      document.querySelectorAll('.prod-tab').forEach(bt => bt.classList.remove('active'));
+      document.querySelectorAll('.prod-panel').forEach(p  => p.classList.remove('active'));
+      const targetTab   = document.querySelector(`.prod-tab[data-tab="${tab}"]`);
+      const targetPanel = document.getElementById('tab-' + tab);
+      if (targetTab)   targetTab.classList.add('active');
+      if (targetPanel) targetPanel.classList.add('active');
+    }
   });
 });
+
+// ── Gallery infinite scroll (JS clone for seamless RTL loop) ──
+(function initGallery() {
+  const wrap  = document.querySelector('.gallery-track-wrap');
+  const track = document.querySelector('.gallery-track');
+  if (!wrap || !track) return;
+
+  // Remove CSS animation – we drive it with JS
+  track.style.animation = 'none';
+
+  // Clone all items and append for infinite loop buffer
+  const items    = Array.from(track.children);
+  // Keep only the first set (remove any previous duplicates added by old CSS approach)
+  // We'll add our own duplicate set
+  items.forEach(item => track.appendChild(item.cloneNode(true)));
+
+  let pos       = 0;
+  const speed   = 0.6; // px per frame
+  const halfW   = () => track.scrollWidth / 2;
+  let paused    = false;
+  let rafId;
+
+  function step() {
+    if (!paused) {
+      pos += speed;
+      if (pos >= halfW()) pos -= halfW(); // reset seamlessly
+      track.style.transform = `translateX(${pos}px)`;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  wrap.addEventListener('mouseenter', () => paused = true);
+  wrap.addEventListener('mouseleave', () => paused = false);
+  wrap.addEventListener('touchstart', () => paused = true, { passive: true });
+  wrap.addEventListener('touchend',   () => setTimeout(() => paused = false, 1200), { passive: true });
+
+  step();
+})();
 
 // ── Form ──
 document.getElementById('submitBtn')?.addEventListener('click', () => {
